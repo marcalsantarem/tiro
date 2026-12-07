@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+<title>Capítulo 1 — O Hospital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="touch" hidden>
+  <div class="stick ghost" id="stickL"><div class="knob"></div></div>
+  <div class="stick ghost" id="stickR"><div class="knob"></div></div>
+  <button class="tb big" data-act="use" id="bUse">USAR</button>
+  <button class="tb" data-act="reload" id="bReload">RECAR.</button>
+  <button class="tb" data-act="swap" id="bSwap">ARMA</button>
+  <button class="tb" data-act="light" id="bLight">LUZ</button>
+  <button class="tb wide" data-act="heal" id="bHeal">CURA 0</button>
+  <button class="tb wide" data-act="hal" id="bHal">HALDIVAX 0</button>
+  <button class="tb top" data-act="map" id="bMap">MAPA</button>
+  <button class="tb top" data-act="pause" id="bPause">II</button>
+</div>
+
+<div id="screen" class="overlay"></div>
+<div id="modal" class="overlay" hidden><div class="panel" id="modalBody"></div></div>
+<div id="rotate"><div><div class="phone"></div>Gire o celular para jogar na horizontal</div></div>
+
+<script src="game.js"></script>
+</body>
+</html>
