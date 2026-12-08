@@ -1,81 +1,76 @@
-/* Capítulo 1 — O Hospital (protótipo) */
+/* O Hospital — Capítulo 1 (protótipo v2) */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:#ddd;overflow:hidden;
-  font-family:VT323,ui-monospace,monospace;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
-#game{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges;cursor:crosshair;display:block}
+  font-family:VT323,"Courier New",monospace;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#game{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges;cursor:none;display:block}
 
 /* ---------- telas ---------- */
-.overlay{position:fixed;inset:0;display:flex;overflow-y:auto;background:rgba(0,0,0,.82);z-index:20;padding:12px 16px;text-align:center;touch-action:pan-y}
+.overlay{position:fixed;inset:0;display:flex;overflow-y:auto;z-index:20;padding:12px 16px;text-align:center;touch-action:pan-y;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.35),rgba(0,0,0,.85))}
 .overlay>*{margin:auto}
-@media (max-height:500px){
-  .overlay h1{font-size:clamp(36px,7vw,56px)}
-  .overlay h2{font-size:20px;margin:0 0 6px}
-  .overlay p{font-size:16px;margin:3px auto}
-  .overlay .cols{margin:4px 0;gap:18px}
-  .overlay .cols div{font-size:15px}
-  .btn{font-size:24px;margin-top:6px;min-height:44px}
-}
 .overlay[hidden]{display:none}
-.overlay h1{font-size:clamp(44px,9vw,92px);margin:0;font-weight:400;letter-spacing:3px;color:#ece6da;
-  text-shadow:0 0 18px rgba(200,20,20,.55),2px 0 0 rgba(200,30,30,.5);animation:flick 4s infinite}
-.overlay h2{font-size:clamp(20px,3.4vw,30px);margin:4px 0 14px;font-weight:400;color:#9aa5a0}
-.overlay p{font-size:clamp(17px,2.6vw,22px);margin:6px auto;max-width:640px;line-height:1.15;color:#c9c9c0}
-.overlay .k{color:#8d9a96}
-.overlay .cols{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:10px 0}
-.overlay .cols div{text-align:left;font-size:18px;line-height:1.25;color:#aeb5b0}
-.overlay .cols b{color:#e8e2d6;font-weight:400}
-.btn{font:inherit;font-size:28px;background:transparent;color:#f2ece0;border:2px solid #f2ece0;padding:6px 30px;margin:10px 6px 0;cursor:pointer;min-height:48px;letter-spacing:1px}
+.overlay h1{font-size:clamp(46px,10vw,96px);margin:0;font-weight:400;letter-spacing:4px;color:#ece6da;line-height:1;
+  text-shadow:0 0 22px rgba(200,20,20,.6),3px 0 0 rgba(170,20,20,.55);animation:flick 5s infinite}
+.overlay h1.sm{font-size:clamp(40px,7vw,64px)}
+.overlay h2{font-size:clamp(20px,3.2vw,28px);margin:6px 0 12px;font-weight:400;color:#a6b0ab}
+.overlay p{font-size:clamp(17px,2.4vw,21px);margin:6px auto;max-width:660px;line-height:1.15;color:#d2d0c6;text-shadow:0 1px 2px #000}
+.overlay .k{color:#909c97}
+.hal{color:#c9a6ff}
+.btn{font:inherit;font-size:28px;background:rgba(0,0,0,.4);color:#f2ece0;border:2px solid #f2ece0;padding:6px 34px;margin:10px 6px 0;cursor:pointer;min-height:48px;letter-spacing:2px}
 .btn:hover,.btn:focus-visible{background:#f2ece0;color:#000;outline:none}
-.btn.red{border-color:#d33;color:#f66}
+.btn.red{border-color:#d33;color:#f77}
 .btn.red:hover{background:#d33;color:#000}
-@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.4}95%{opacity:1}97%{opacity:.6}}
+@keyframes flick{0%,90%,100%{opacity:1}91%{opacity:.35}93%{opacity:1}96%{opacity:.6}}
+@media (max-height:500px){
+  .overlay h1{font-size:clamp(40px,8vw,62px)}
+  .overlay h2{font-size:20px;margin:2px 0 6px}
+  .overlay p{font-size:16px;margin:3px auto}
+  .btn{font-size:24px;margin-top:8px;min-height:44px}
+}
 
-/* ---------- modal (documentos e teclado) ---------- */
-.panel{background:#e9e3d3;color:#1c1a16;max-width:560px;width:100%;padding:20px 24px;text-align:left;
-  box-shadow:0 0 0 4px #000,0 0 40px rgba(0,0,0,.8);max-height:92vh;overflow:auto;transform:rotate(-.6deg)}
+/* ---------- documentos ---------- */
+.panel{background:#e9e3d3;color:#1c1a16;max-width:540px;width:100%;padding:18px 22px 12px;text-align:left;
+  box-shadow:0 0 0 4px #000,0 0 50px rgba(0,0,0,.9);max-height:92vh;overflow:auto;transform:rotate(-.6deg)}
 .panel h3{margin:0 0 10px;font-size:26px;font-weight:400;border-bottom:1px solid #8a826f;padding-bottom:4px}
-.panel pre{font:inherit;font-size:21px;line-height:1.15;white-space:pre-wrap;margin:0 0 12px}
-.panel .btn{color:#1c1a16;border-color:#1c1a16;font-size:24px}
+.panel pre{font:inherit;font-size:21px;line-height:1.15;white-space:pre-wrap;margin:0 0 10px}
+.panel .btn{color:#1c1a16;border-color:#1c1a16;background:transparent;font-size:22px;margin:0}
 .panel .btn:hover{background:#1c1a16;color:#e9e3d3}
-.panel.keypad{background:#23292a;color:#d9e6e2;transform:none;max-width:330px;text-align:center}
-.keypad .disp{font-size:44px;letter-spacing:12px;background:#0c1210;color:#6fe39b;padding:4px 0;margin-bottom:12px;border:2px solid #000;min-height:62px}
-.keypad .disp.err{color:#ff5a4a}
-.keypad .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.keypad .grid button{font:inherit;font-size:30px;min-height:52px;background:#3a4344;color:#eef;border:2px solid #111;cursor:pointer}
-.keypad .grid button:active{background:#5b6668}
-.keypad .btn{color:#d9e6e2;border-color:#d9e6e2;font-size:22px}
+.panel .docn{float:right;margin-top:14px;color:#7a7364;font-size:17px}
+@media (max-height:500px){.panel pre{font-size:18px}.panel h3{font-size:22px}}
 
 /* ---------- controles de toque ---------- */
 #touch{position:fixed;inset:0;z-index:10}
 #touch[hidden]{display:none}
-.stick{position:absolute;width:118px;height:118px;margin:-59px 0 0 -59px;border-radius:50%;
-  border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.05);pointer-events:none}
-.stick .knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;
-  background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.45)}
-.stick.ghost{opacity:.35}
-#stickL.ghost{left:calc(110px + env(safe-area-inset-left));top:calc(100% - 100px)}
-#stickR.ghost{left:calc(100% - 110px - env(safe-area-inset-right));top:calc(100% - 100px)}
-#stickR .knob{background:rgba(255,80,60,.3);border-color:rgba(255,120,100,.55)}
-.tb{position:absolute;font:inherit;font-size:17px;color:#eee;background:rgba(20,22,24,.45);border:2px solid rgba(255,255,255,.35);
-  border-radius:50%;width:56px;height:56px;padding:0;line-height:1;touch-action:none}
+.stick{position:absolute;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.26);background:rgba(255,255,255,.05);pointer-events:none}
+.stick .knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;
+  background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.45)}
+.stick.ghost{opacity:.3}
+#stickL.ghost{left:calc(104px + env(safe-area-inset-left));top:calc(100% - 96px)}
+#stickR.ghost{left:calc(100% - 104px - env(safe-area-inset-right));top:calc(100% - 96px)}
+#stickR .knob{background:rgba(255,80,60,.28);border-color:rgba(255,130,110,.55)}
+.tb{position:absolute;font:inherit;font-size:16px;color:#eee;background:rgba(12,14,16,.5);border:2px solid rgba(255,255,255,.32);
+  border-radius:50%;width:54px;height:54px;padding:0;line-height:1;touch-action:none;letter-spacing:1px}
 .tb.on{background:rgba(255,255,255,.35)}
-.tb.big{width:68px;height:68px;font-size:19px;border-color:rgba(255,230,150,.6)}
-.tb.wide{border-radius:12px;width:auto;min-width:96px;height:40px;padding:0 10px;font-size:17px}
-.tb.top{border-radius:10px;width:58px;height:38px;top:calc(8px + env(safe-area-inset-top))}
-#bUse{right:calc(22px + env(safe-area-inset-right));bottom:178px}
-#bReload{right:calc(100px + env(safe-area-inset-right));bottom:196px}
-#bSwap{right:calc(166px + env(safe-area-inset-right));bottom:170px}
-#bLight{right:calc(26px + env(safe-area-inset-right));bottom:256px}
-#bHeal{left:calc(10px + env(safe-area-inset-left));top:118px}
-#bHal{left:calc(10px + env(safe-area-inset-left));top:166px;border-color:rgba(160,110,230,.7)}
-#bMap{right:calc(76px + env(safe-area-inset-right))}
+.tb.big{width:66px;height:66px;font-size:18px}
+.tb.big.ready{border-color:#ffd77a;color:#ffe9b0;background:rgba(120,90,20,.45);box-shadow:0 0 14px rgba(255,210,120,.5)}
+.tb.wide{border-radius:10px;width:auto;min-width:92px;height:38px;padding:0 10px}
+.tb.wide.hal{border-color:rgba(170,120,240,.7);color:#e2d0ff}
+.tb.top{border-radius:9px;width:56px;height:36px;top:calc(8px + env(safe-area-inset-top))}
+#bUse{right:calc(20px + env(safe-area-inset-right));bottom:174px}
+#bReload{right:calc(96px + env(safe-area-inset-right));bottom:192px}
+#bSwap{right:calc(160px + env(safe-area-inset-right));bottom:166px}
+#bLight{right:calc(24px + env(safe-area-inset-right));bottom:250px}
+#bHeal{left:calc(10px + env(safe-area-inset-left));top:96px}
+#bHal{left:calc(10px + env(safe-area-inset-left));top:142px}
+#bMap{right:calc(72px + env(safe-area-inset-right))}
 #bPause{right:calc(10px + env(safe-area-inset-right))}
 @media (max-height:340px){
-  #bUse{bottom:150px}#bReload{bottom:168px}#bSwap{bottom:142px}#bLight{bottom:222px}
-  #bHeal{top:96px}#bHal{top:140px}
+  #bUse{bottom:146px}#bReload{bottom:162px}#bSwap{bottom:138px}#bLight{bottom:216px}
+  #bHeal{top:80px}#bHal{top:122px}
 }
 
-/* ---------- aviso de orientação ---------- */
+/* ---------- orientação ---------- */
 #rotate{display:none;position:fixed;inset:0;z-index:50;background:#000;place-items:center;text-align:center;font-size:26px;padding:30px;color:#ddd}
 #rotate .phone{width:46px;height:78px;border:3px solid #ddd;border-radius:8px;margin:0 auto 18px;animation:rot 2s ease-in-out infinite}
 @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
