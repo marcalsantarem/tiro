@@ -1,4 +1,4 @@
-/* O Hospital — Capítulo 1 (protótipo v2) */
+/* O Hospital — Capítulo 1 (protótipo v3 + combate por turnos) */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:#ddd;overflow:hidden;
   font-family:VT323,"Courier New",monospace;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
@@ -65,6 +65,21 @@ html,body{margin:0;height:100%;background:#000;color:#ddd;overflow:hidden;
 #bHal{left:calc(10px + env(safe-area-inset-left));top:142px}
 #bMap{right:calc(72px + env(safe-area-inset-right))}
 #bPause{right:calc(10px + env(safe-area-inset-right))}
+/* combate por turnos: botões contextuais somem quando indisponíveis */
+.tb.off{display:none}
+.tb.ready{border-color:#ffd77a;color:#ffe9b0;background:rgba(120,90,20,.45)}
+#bFire{right:calc(96px + env(safe-area-inset-right));bottom:262px}
+#bAim{right:calc(170px + env(safe-area-inset-right));bottom:246px}
+#bQuiet{left:calc(10px + env(safe-area-inset-left));top:142px}
+#bFlee{left:calc(10px + env(safe-area-inset-left));top:188px}
+#items{position:absolute;left:calc(112px + env(safe-area-inset-left));top:92px;display:flex;gap:6px;z-index:2}
+#items[hidden]{display:none}
+#items .tb{position:static}
+body.combat #stickR{display:none}
+body.combat #bFire{right:calc(20px + env(safe-area-inset-right));bottom:86px}
+body.combat #bAim{right:calc(100px + env(safe-area-inset-right));bottom:64px}
+body.combat #bReload{right:calc(100px + env(safe-area-inset-right));bottom:136px}
+body.combat #bSwap{right:calc(172px + env(safe-area-inset-right));bottom:100px}
 @media (max-height:340px){
   #bUse{bottom:146px}#bReload{bottom:162px}#bSwap{bottom:138px}#bLight{bottom:216px}
   #bHeal{top:80px}#bHal{top:122px}
